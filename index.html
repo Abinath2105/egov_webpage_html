@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>eGov Foundation | Digital Public Goods for Citizen-Centric Governance</title>
+  
+  <!-- DM Sans & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <style>
+    /* ---------- RESET & GLOBAL ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: #ffffff;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      color: #1A2C3E;
+    }
+
+    /* Premium Design System - Enhanced for UX Storytelling */
+    :root {
+      --primary: #0A2B3E;
+      --primary-dark: #041E2C;
+      --primary-soft: #1C4E6E;
+      --accent: #00A7B5;
+      --accent-dark: #008C99;
+      --accent-light: #E0F4F6;
+      --gold: #F5B042;
+      --gray-bg: #F8FAFE;
+      --text-dark: #1A2C3E;
+      --text-muted: #5A6E7C;
+      --text-soft: #7A8E9C;
+      --white: #ffffff;
+      --shadow-sm: 0 12px 30px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 18px 40px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 30px 55px rgba(0, 0, 0, 0.08);
+      --shadow-xl: 0 40px 70px rgba(0, 0, 0, 0.12);
+      --transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      --border-radius-card: 32px;
+      --border-radius-button: 60px;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #EFF3F6; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+
+    /* ----- TOP BAR (Search + Language) ----- */
+    .top-bar {
+      background: #FFFFFF;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+      padding: 0.7rem 0;
+      backdrop-filter: blur(4px);
+      position: relative;
+      z-index: 1030;
+    }
+    .top-bar-container {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .search-wrapper-top {
+      position: relative;
+      width: 300px;
+    }
+    .search-wrapper-top .search-input {
+      width: 100%;
+      border-radius: 60px;
+      border: 1px solid #E2E8F0;
+      background: #FCFDFE;
+      padding: 0.6rem 1rem 0.6rem 2.6rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .search-wrapper-top .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(0,167,181,0.12);
+      outline: none;
+      background: white;
+    }
+    .search-wrapper-top .search-icon {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #8E9EAB;
+      font-size: 0.95rem;
+    }
+    .lang-selector-premium {
+      background: #FCFDFE;
+      border: 1px solid #E2E8F0;
+      border-radius: 60px;
+      padding: 0.5rem 1.3rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .lang-selector-premium:hover {
+      border-color: var(--accent);
+      background: #F0F9FA;
+      transform: translateY(-1px);
+    }
+
+    /* Main Navbar */
+    .navbar-premium {
+      background: rgba(255,255,255,0.98);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.02);
+      padding: 0.9rem 0;
+    }
+    .navbar-brand {
+      font-weight: 800;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(130deg, #0A2B3E 0%, #00A7B5 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      cursor: pointer;
+    }
+    .nav-link {
+      font-weight: 550;
+      color: var(--text-dark);
+      margin: 0 0.7rem;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 0.95rem;
+    }
+    .nav-link:hover {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Section - Rich Visual Storytelling */
+    .hero-premium {
+      background: linear-gradient(125deg, #F8FCFE 0%, #F1F7FC 100%);
+      padding: 5rem 0 6rem 0;
+      position: relative;
+      isolation: isolate;
+    }
+    .hero-premium::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100px;
+      background: linear-gradient(to top, white, transparent);
+      pointer-events: none;
+    }
+    .hero-title {
+      font-weight: 800;
+      font-size: 3.5rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+    }
+    .hero-sub {
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: linear-gradient(125deg, #00A7B5, #F5B042);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin: 0.5rem 0 1rem 0;
+    }
+    .btn-primary-premium {
+      background: var(--primary);
+      border: none;
+      padding: 0.85rem 2.2rem;
+      border-radius: var(--border-radius-button);
+      font-weight: 600;
+      transition: var(--transition);
+      box-shadow: 0 6px 18px rgba(10,43,62,0.12);
+    }
+    .btn-primary-premium:hover {
+      background: #134A5E;
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px rgba(10,43,62,0.18);
+    }
+    .btn-outline-premium {
+      background: transparent;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      padding: 0.85rem 2.2rem;
+      border-radius: var(--border-radius-button);
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .btn-outline-premium:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    /* Stats Section */
+    .stats-marquee {
+      background: linear-gradient(135deg, #0A2B3E 0%, #0E3E55 100%);
+      padding: 4rem 0;
+      color: white;
+    }
+    .stat-number {
+      font-size: 3.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .stat-label {
+      font-size: 0.9rem;
+      opacity: 0.92;
+      font-weight: 500;
+      max-width: 220px;
+      margin: 0 auto;
+    }
+
+    /* Product Cards - Premium Storytelling */
+    .product-card {
+      background: white;
+      border-radius: var(--border-radius-card);
+      overflow: hidden;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+      height: 100%;
+      border: 1px solid rgba(0,0,0,0.02);
+    }
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-xl);
+    }
+    .product-img {
+      height: 230px;
+      object-fit: cover;
+      width: 100%;
+      transition: transform 0.5s ease;
+    }
+    .product-card:hover .product-img {
+      transform: scale(1.03);
+    }
+    .product-badge {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: var(--accent);
+      color: white;
+      padding: 5px 14px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      z-index: 2;
+    }
+    .platform-bleed {
+      background: linear-gradient(115deg, #051B26 0%, #0A3142 100%);
+      border-radius: 48px;
+      margin: 2.5rem 0;
+      padding: 4rem 3rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Events Section - Production Level */
+    .events-showcase {
+      background: linear-gradient(120deg, #F9FCFE, #FFFFFF);
+      border-radius: 48px;
+      padding: 3rem 2rem;
+      margin: 2rem 0;
+      box-shadow: var(--shadow-md);
+    }
+    .event-showcase-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      transition: all 0.3s;
+      box-shadow: var(--shadow-sm);
+      height: 100%;
+    }
+    .event-showcase-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+    .event-date-chip {
+      background: var(--accent-light);
+      color: var(--accent-dark);
+      border-radius: 40px;
+      padding: 0.25rem 1rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .event-image {
+      height: 180px;
+      object-fit: cover;
+      width: 100%;
+    }
+    .modal-premium .modal-content {
+      border-radius: 40px;
+      border: none;
+    }
+    .event-detail-card {
+      border-left: 4px solid var(--accent);
+      background: #ffffff;
+      border-radius: 24px;
+      transition: 0.2s;
+      margin-bottom: 1rem;
+      padding: 1rem 1.2rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.02);
+    }
+    .event-detail-card:hover {
+      background: #F9FDFF;
+      transform: translateX(6px);
+    }
+
+    /* Blog Insights */
+    .blog-modern {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      transition: all 0.25s;
+      box-shadow: var(--shadow-sm);
+    }
+    .blog-modern:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+    .blog-img {
+      height: 200px;
+      object-fit: cover;
+      width: 100%;
+      transition: transform 0.4s;
+    }
+    .blog-modern:hover .blog-img {
+      transform: scale(1.02);
+    }
+
+    /* Search & hide utilities */
+    .product-card-item.hide-product {
+      display: none;
+    }
+    .no-results-message {
+      text-align: center;
+      padding: 2.5rem;
+      background: #F8FAFE;
+      border-radius: 60px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .footer-premium {
+      background: #061E2C;
+      padding: 2.5rem 0;
+      margin-top: 4rem;
+    }
+    @media (max-width: 992px) {
+      .hero-title { font-size: 2.5rem; }
+      .hero-sub { font-size: 1.8rem; }
+      .events-showcase { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR: SEARCH + LANGUAGE -->
+<div class="top-bar">
+  <div class="container">
+    <div class="top-bar-container">
+      <div class="search-wrapper-top">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="globalSearchInput" class="search-input" placeholder="Search products, events, insights...">
+      </div>
+      <select id="languageSelector" class="lang-selector-premium">
+        <option value="en">🇬🇧 English</option>
+        <option value="hi">🇮🇳 हिन्दी</option>
+        <option value="es">🇪🇸 Español</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN NAVIGATION -->
+<nav class="navbar navbar-expand-lg navbar-premium sticky-top">
+  <div class="container">
+    <a class="navbar-brand" id="homeLink">eGov<span style="color:#00A7B5;">⸱</span>Foundation</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" id="navAbout">About</a></li>
+        <li class="nav-item"><a class="nav-link" id="navProducts">Products</a></li>
+        <li class="nav-item"><a class="nav-link" id="navPlatform">Platform</a></li>
+        <li class="nav-item"><a class="nav-link" id="navImpact">Impact</a></li>
+        <li class="nav-item"><a class="nav-link" id="navInsights">Insights</a></li>
+        <li class="nav-item"><a class="nav-link" id="navEventsBtn" data-bs-toggle="modal" data-bs-target="#eventsModal"><i class="far fa-calendar-alt me-1"></i>Events</a></li>
+        <li class="nav-item"><a class="nav-link" id="navContact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION - Storytelling Imagery -->
+<header class="hero-premium" id="home">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7" data-aos="fade-up">
+        <div class="text-muted mb-3 fw-semibold">
+          <i class="fas fa-chart-line me-1" style="color:#00A7B5;"></i> Catalysts. Ecosystem enablers. Problem Solvers.
+        </div>
+        <h1 class="hero-title">20 years of digital transformation in<br>public service delivery</h1>
+        <div class="hero-sub">It's possible.</div>
+        <p class="mt-3 text-muted fs-5">At eGov, we're driven by the power of open digital infrastructure and ecosystems to enable governments deliver accessible, inclusive and transparent services to every citizen.</p>
+        <div class="mt-4 d-flex gap-3 flex-wrap">
+          <a class="btn btn-primary-premium text-white" id="heroApproachBtn"><i class="fas fa-arrow-right me-2"></i>Explore Products</a>
+          <a class="btn btn-outline-premium" id="heroImpactBtn"><i class="fas fa-chart-simple me-2"></i>Our Impact</a>
+        </div>
+      </div>
+      <div class="col-lg-5 text-center" data-aos="fade-left">
+        <img src="https://images.unsplash.com/photo-1560179707-f14e90ef3623?w=600&h=500&fit=crop" class="img-fluid rounded-4 shadow-lg" alt="Digital infrastructure" style="border-radius: 2rem; height: auto; object-fit: cover;">
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- STATS SECTION -->
+<section class="stats-marquee">
+  <div class="container text-center">
+    <div class="row justify-content-center gy-4">
+      <div class="col-md-3" data-aos="zoom-in"><div class="stat-number">1B+</div><div class="stat-label">Citizens availing public services through eGov's DPGs</div></div>
+      <div class="col-md-3" data-aos="zoom-in" data-aos-delay="100"><div class="stat-number">1.1Bn+</div><div class="stat-label">Public services delivered</div></div>
+      <div class="col-md-3" data-aos="zoom-in" data-aos-delay="200"><div class="stat-number">50+</div><div class="stat-label">Partners from tech, governments & NGOs</div></div>
+      <div class="col-md-3" data-aos="zoom-in" data-aos-delay="300"><div class="stat-number">5</div><div class="stat-label">Sectors: Governance, Water, Finance, Health</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION (hidden initially) -->
+<section class="py-5" id="aboutSection" style="display: none; background: #F8FAFE;">
+  <div class="container">
+    <div class="text-center mb-5"><span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill">20 Years of Impact</span><h2 class="display-5 fw-bold mt-2">Reimagining for citizens and sustaining change</h2><p class="lead text-muted w-75 mx-auto">Technology is powerful, but the collective energy of local networks creates lasting change.</p></div>
+    <div class="row align-items-center"><div class="col-lg-6"><img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?w=600&h=450&fit=crop" class="img-fluid rounded-4 shadow" alt="Community networks"></div><div class="col-lg-6"><h3 class="fw-bold mb-4">The ecosystem already exists; our task is to facilitate and amplify.</h3><p class="text-muted fs-5">For 20 years, we've been turning small steps into meaningful change, so that no citizen is left behind.</p></div></div>
+  </div>
+</section>
+
+<!-- PRODUCTS SECTION - Searchable with storytelling images -->
+<section class="container py-5" id="productsSection">
+  <div class="text-center mb-5" data-aos="fade-up">
+    <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill mb-3"><i class="fas fa-cube me-1"></i> Digital Public Goods</span>
+    <h2 class="display-5 fw-bold">Technology-for-good <span style="color:#00A7B5;">Products</span></h2>
+    <p class="lead text-muted w-75 mx-auto">Open-source solutions empowering governments worldwide</p>
+  </div>
+  <div class="row g-4" id="productsContainer">
+    <div class="col-lg-4 col-md-6 product-card-item" data-product-name="DIGIT Platform core infrastructure open source"><div class="product-card position-relative"><span class="product-badge">Core Platform</span><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop" class="product-img" alt="DIGIT platform"><div class="p-4"><h4 class="fw-bold">DIGIT</h4><p class="text-muted small">Digital Infrastructure for Governance & Inclusion</p><ul class="feature-list list-unstyled"><li><i class="fas fa-check-circle text-accent me-2"></i>Reusable building blocks</li><li><i class="fas fa-check-circle text-accent me-2"></i>Shared data registries</li></ul><a href="#" class="btn btn-sm btn-outline-premium rounded-pill mt-2">Explore →</a></div></div></div>
+    <div class="col-lg-4 col-md-6 product-card-item" data-product-name="eGov Urban Suite property tax licenses"><div class="product-card position-relative"><span class="product-badge">Urban Governance</span><img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=600&h=400&fit=crop" class="product-img" alt="Urban governance"><div class="p-4"><h4 class="fw-bold">Urban Suite</h4><p class="text-muted small">Property Tax · Trade Licenses · Grievance</p><ul class="feature-list list-unstyled"><li><i class="fas fa-check-circle text-accent me-2"></i>2500+ cities onboarded</li><li><i class="fas fa-check-circle text-accent me-2"></i>Real-time dashboards</li></ul><a href="#" class="btn btn-sm btn-outline-premium rounded-pill">Learn More →</a></div></div></div>
+    <div class="col-lg-4 col-md-6 product-card-item" data-product-name="mGramSeva water sanitation rural"><div class="product-card position-relative"><span class="product-badge">Water & Sanitation</span><img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=600&h=400&fit=crop" class="product-img" alt="Water supply"><div class="p-4"><h4 class="fw-bold">mGramSeva</h4><p class="text-muted small">Rural water supply & asset management</p><ul class="feature-list list-unstyled"><li><i class="fas fa-check-circle text-accent me-2"></i>10k+ villages covered</li><li><i class="fas fa-check-circle text-accent me-2"></i>Bill & collection system</li></ul><a href="#" class="btn btn-sm btn-outline-premium rounded-pill">Discover →</a></div></div></div>
+    <div class="col-lg-4 col-md-6 product-card-item" data-product-name="SUJOG health vaccine pandemic"><div class="product-card position-relative"><span class="product-badge">Public Health</span><img src="https://images.pexels.com/photos/11404657/pexels-photo-11404657.jpeg" class="product-img" alt="Health supply chain"><div class="p-4"><h4 class="fw-bold">SUJOG</h4><p class="text-muted small">Health supply chain & pandemic response</p><ul class="feature-list list-unstyled"><li><i class="fas fa-check-circle text-accent me-2"></i>2Bn+ vaccinations delivered</li><li><i class="fas fa-check-circle text-accent me-2"></i>210+ ICUs digitized</li></ul><a href="#" class="btn btn-sm btn-outline-premium rounded-pill">Explore →</a></div></div></div>
+    <div class="col-lg-4 col-md-6 product-card-item" data-product-name="Finance Stack budgeting treasury"><div class="product-card position-relative"><span class="product-badge">Public Finance</span><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&h=400&fit=crop" class="product-img" alt="Public Finance"><div class="p-4"><h4 class="fw-bold">eGov Finance Stack</h4><p class="text-muted small">Budgeting · Accounting · Treasury</p><ul class="feature-list list-unstyled"><li><i class="fas fa-check-circle text-accent me-2"></i>30+ states integrated</li><li><i class="fas fa-check-circle text-accent me-2"></i>PFM compliance</li></ul><a href="#" class="btn btn-sm btn-outline-premium rounded-pill">Learn More →</a></div></div></div>
+    <div class="col-lg-4 col-md-6 product-card-item" data-product-name="EkScale DPG toolkit framework"><div class="product-card position-relative"><span class="product-badge">Innovation</span><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&h=400&fit=crop" class="product-img" alt="Innovation toolkit"><div class="p-4"><h4 class="fw-bold">EkScale</h4><p class="text-muted small">DPG Adoption Toolkit & Implementation</p><ul class="feature-list list-unstyled"><li><i class="fas fa-check-circle text-accent me-2"></i>5+ countries adopting DPGs</li><li><i class="fas fa-check-circle text-accent me-2"></i>Technical assistance</li></ul><a href="#" class="btn btn-sm btn-outline-premium rounded-pill">Discover →</a></div></div></div>
+  </div>
+  <div id="searchNoResults" class="no-results-message mt-4" style="display: none;">✨ No matching products found. Try "DIGIT", "health", or "urban".</div>
+</section>
+
+<!-- PLATFORM SECTION -->
+<div class="container my-5" id="platformSection" data-aos="fade-up"><div class="platform-bleed text-white"><div class="row align-items-center"><div class="col-lg-6"><div class="badge bg-white text-dark rounded-pill px-3 py-2 mb-3"><i class="fab fa-github-alt me-1"></i> Open Source · MIT License</div><h2 class="fw-bold display-5">DIGIT <span style="font-weight:400;">by eGov Foundation</span></h2><p class="fs-5 mt-3 opacity-90">Reusable building blocks and shared data registries to build multi-sector governance solutions.</p><a href="#" class="btn btn-light rounded-pill px-4 mt-2"><i class="fab fa-github me-2"></i>GitHub Repository</a></div><div class="col-lg-6 text-center"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=500&h=400&fit=crop" class="img-fluid rounded-3 shadow" alt="DIGIT Tech Stack"></div></div></div></div>
+
+<!-- IMPACT SECTION -->
+<section class="container py-5" id="impactSection"><div class="text-center mb-5"><h2 class="fw-bold display-6">Collective energy of local networks</h2></div><div class="row g-4"><div class="col-md-6" data-aos="flip-left"><div class="bg-white shadow-sm rounded-4 p-4 border-0"><i class="fas fa-handshake fa-2x text-accent mb-3"></i><h5 class="fw-bold">50+ partners</h5><p>From technology, governments and NGOs — partner-led use-cases across sectors</p></div></div><div class="col-md-6" data-aos="flip-right"><div class="bg-white shadow-sm rounded-4 p-4"><i class="fas fa-chalkboard-user fa-2x text-accent mb-3"></i><h5 class="fw-bold">Turning small steps into lasting change</h5><p>No citizen left behind, sustainable impact at scale</p></div></div></div></section>
+
+<!-- EVENTS SHOWCASE SECTION - Production level with imagery -->
+<section class="container py-4" id="insightsSection">
+  <div class="events-showcase">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+      <h3 class="fw-bold"><i class="fas fa-calendar-star me-2 text-accent"></i>Upcoming & Featured Events</h3>
+      <button class="btn btn-outline-premium btn-sm rounded-pill" data-bs-toggle="modal" data-bs-target="#eventsModal">View all Events →</button>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up">
+        <div class="event-showcase-card">
+          <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&h=300&fit=crop" class="event-image" alt="DPI Summit">
+          <div class="p-3">
+            <span class="event-date-chip"><i class="far fa-calendar-alt me-1"></i> May 15-17, 2026</span>
+            <h5 class="fw-bold mt-2">DPI Summit 2026</h5>
+            <p class="small text-muted">Global convening on Digital Public Infrastructure. New Delhi.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="event-showcase-card">
+          <img src="https://images.pexels.com/photos/36384099/pexels-photo-36384099.jpeg" class="event-image" alt="Water Workshop">
+          <div class="p-3">
+            <span class="event-date-chip"><i class="far fa-calendar-alt me-1"></i> June 5, 2026</span>
+            <h5 class="fw-bold mt-2">mGramSeva National Workshop</h5>
+            <p class="small text-muted">Rural Water Supply & Sanitation, Bhopal</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="event-showcase-card">
+          <img src="https://images.unsplash.com/photo-1504384764586-bb4cdc1707b0?w=600&h=300&fit=crop" class="event-image" alt="Hackathon">
+          <div class="p-3">
+            <span class="event-date-chip"><i class="far fa-calendar-alt me-1"></i> July 10-12, 2026</span>
+            <h5 class="fw-bold mt-2">DIGIT Contributor Fest</h5>
+            <p class="small text-muted">Open-source hackathon & community onboarding</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG INSIGHTS -->
+<section class="container py-4"><div class="d-flex justify-content-between align-items-center mb-4"><h3 class="fw-bold"><i class="fas fa-newspaper me-2 text-accent"></i>Latest at eGov</h3><a href="#" class="text-decoration-none text-accent fw-semibold">All resources →</a></div><div class="row g-4"><div class="col-md-4"><div class="blog-modern"><img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=600&h=300&fit=crop" class="blog-img"><div class="p-3"><span class="text-accent small fw-semibold">07 Apr 2026 · Local Governance</span><h6 class="mt-2 fw-bold">T Krishnakumar on scaling digital transformation in urban bodies</h6></div></div></div><div class="col-md-4"><div class="blog-modern"><img src="https://images.pexels.com/photos/34776211/pexels-photo-34776211.jpeg" class="blog-img"><div class="p-3"><span class="text-accent small fw-semibold">13 Mar 2026 · Odisha & Kerala</span><h6 class="mt-2 fw-bold">Local Governance transformation through DPI</h6></div></div></div><div class="col-md-4"><div class="blog-modern"><img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=600&h=300&fit=crop" class="blog-img"><div class="p-3"><span class="text-accent small fw-semibold">25 Jul 2025 · Digital Public Infrastructure</span><h6 class="mt-2 fw-bold">GOA-IDC: coastal governance digital infrastructure</h6></div></div></div></div></section>
+
+<!-- CONTACT HIDDEN -->
+<section class="container py-5" id="contactSection" style="display: none;"><div class="text-center mb-4"><h2 class="display-5 fw-bold">Let's build the future</h2></div><div class="row justify-content-center"><div class="col-lg-6"><div class="bg-white p-4 rounded-4 shadow-sm"><form id="contactForm"><input type="text" class="form-control mb-3" placeholder="Full Name" required><input type="email" class="form-control mb-3" placeholder="Email" required><textarea class="form-control mb-3" rows="3" placeholder="Your message" required></textarea><button class="btn btn-primary-premium text-white w-100">Send Message</button></form></div></div></div></section>
+
+<!-- EVENTS MODAL (Detailed) -->
+<div class="modal fade modal-premium" id="eventsModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content"><div class="modal-header border-0 pt-4 px-4"><h5 class="modal-title fw-bold"><i class="fas fa-calendar-alt me-2 text-accent"></i>All Events · eGov Foundation</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body px-4 pb-4"><ul class="nav nav-tabs mb-4"><li class="nav-item"><button class="nav-link active event-tab-btn" data-bs-toggle="tab" data-bs-target="#upcomingFull">🚀 Upcoming</button></li><li class="nav-item"><button class="nav-link event-tab-btn" data-bs-toggle="tab" data-bs-target="#pastFull">📅 Past Events</button></li></ul><div class="tab-content"><div class="tab-pane fade show active" id="upcomingFull"><div class="event-detail-card"><div><i class="fas fa-chalkboard-user text-accent me-2"></i><strong>DPI Summit 2026</strong> <span class="badge bg-warning ms-2">May 15-17, 2026</span></div><div class="small text-muted mt-1">📍 New Delhi — Global convening on Digital Public Infrastructure for governance transformation.</div></div><div class="event-detail-card"><div><i class="fas fa-water text-accent me-2"></i><strong>mGramSeva National Workshop</strong> <span class="badge bg-warning ms-2">June 5, 2026</span></div><div class="small text-muted">📍 Bhopal — Rural Water Supply & Sanitation practitioners summit.</div></div><div class="event-detail-card"><div><i class="fas fa-code-branch text-accent me-2"></i><strong>DIGIT Contributor Fest</strong> <span class="badge bg-warning ms-2">July 10-12, 2026</span></div><div class="small text-muted">📍 Bengaluru + Remote — Open-source hackathon for developers.</div></div></div><div class="tab-pane fade" id="pastFull"><div class="event-detail-card"><div><i class="fas fa-microphone-alt text-accent me-2"></i><strong>eGov Annual Symposium 2025</strong> <span class="badge bg-secondary ms-2">Dec 12, 2025</span></div><div class="small">500+ attendees, DPG transformation keynotes, partner showcase.</div></div><div class="event-detail-card"><div><i class="fas fa-hospital-user text-accent me-2"></i><strong>SUJOG Health Stack Webinar</strong> <span class="badge bg-secondary ms-2">Oct 5, 2025</span></div><div class="small">Pandemic preparedness & vaccine supply chain learnings.</div></div><div class="event-detail-card"><div><i class="fas fa-chart-line text-accent me-2"></i><strong>UrbanSuite Practitioners Meet</strong> <span class="badge bg-secondary ms-2">Aug 20, 2025</span></div><div class="small">Municipal leaders showcase property tax digitization success.</div></div></div></div></div></div></div></div>
+
+<footer class="footer-premium text-white"><div class="container text-center"><p class="mb-1">© 2026 eGov Foundation — Reimagining public service delivery for every citizen.</p><p class="small mt-2 opacity-75" id="scrollTop" style="cursor:pointer;">↑ Scroll to Top</p></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 700, once: true, offset: 100 });
+  const aboutSec = document.getElementById('aboutSection'), contactSec = document.getElementById('contactSection'), productsSec = document.getElementById('productsSection'), platformSec = document.getElementById('platformSection'), impactSec = document.getElementById('impactSection'), insightsSec = document.getElementById('insightsSection');
+  function hideAll() { if(aboutSec) aboutSec.style.display = 'none'; if(contactSec) contactSec.style.display = 'none'; }
+  function scrollToEl(el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  document.getElementById('navAbout')?.addEventListener('click',()=>{ hideAll(); if(aboutSec){ aboutSec.style.display='block'; scrollToEl(aboutSec); } });
+  document.getElementById('navProducts')?.addEventListener('click',()=>{ hideAll(); scrollToEl(productsSec); });
+  document.getElementById('navContact')?.addEventListener('click',()=>{ hideAll(); if(contactSec){ contactSec.style.display='block'; scrollToEl(contactSec); } });
+  document.getElementById('navPlatform')?.addEventListener('click',()=>{ hideAll(); scrollToEl(platformSec); });
+  document.getElementById('navImpact')?.addEventListener('click',()=>{ hideAll(); scrollToEl(impactSec); });
+  document.getElementById('navInsights')?.addEventListener('click',()=>{ hideAll(); scrollToEl(insightsSec); });
+  document.getElementById('homeLink')?.addEventListener('click',()=>{ hideAll(); window.scrollTo({top:0,behavior:'smooth'}); });
+  document.getElementById('heroApproachBtn')?.addEventListener('click',()=>{ hideAll(); scrollToEl(productsSec); });
+  document.getElementById('heroImpactBtn')?.addEventListener('click',()=>{ hideAll(); scrollToEl(impactSec); });
+  document.getElementById('scrollTop')?.addEventListener('click',()=>{ window.scrollTo({top:0,behavior:'smooth'}); });
+  if(aboutSec) aboutSec.style.display = 'none'; if(contactSec) contactSec.style.display = 'none';
+  document.getElementById('contactForm')?.addEventListener('submit',(e)=>{ e.preventDefault(); alert('Thank you! The eGov team will respond shortly.'); e.target.reset(); });
+  
+  const searchInput = document.getElementById('globalSearchInput');
+  const productCards = document.querySelectorAll('.product-card-item');
+  const noResultDiv = document.getElementById('searchNoResults');
+  function filterProductsNow(){
+    let q = searchInput.value.trim().toLowerCase();
+    let visible = false;
+    productCards.forEach(card => {
+      let content = card.innerText.toLowerCase() + " " + (card.getAttribute('data-product-name') || '');
+      if(q === '' || content.includes(q)){ card.classList.remove('hide-product'); visible = true; }
+      else { card.classList.add('hide-product'); }
+    });
+    if(noResultDiv) noResultDiv.style.display = (!visible && q !== '') ? 'block' : 'none';
+  }
+  searchInput.addEventListener('input', filterProductsNow);
+  document.getElementById('languageSelector')?.addEventListener('change',(e)=>{
+    let lang = e.target.value;
+    alert(`🌐 Language demo: ${lang === 'en' ? 'English' : lang==='hi' ? 'हिन्दी' : 'Español'} applied to hero text.`);
+    let heroTitle = document.querySelector('.hero-title');
+    if(lang==='hi') heroTitle.innerHTML = `डिजिटल परिवर्तन के 20 साल<br>सार्वजनिक सेवा वितरण में`;
+    else if(lang==='es') heroTitle.innerHTML = `20 años de transformación digital en<br>prestación de servicios públicos`;
+    else heroTitle.innerHTML = `20 years of digital transformation in<br>public service delivery`;
+  });
+</script>
+</body>
+</html>
